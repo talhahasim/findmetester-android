@@ -1,26 +1,28 @@
 # FindMeTester Android SDK
 
-Integrate your Android app with the [FindMeTester](https://findmetester.com) testing platform.
+Automatic daily check-in for [FindMeTester](https://findmetester.com) closed tests on Android. Your testers connect their phone once and don't have to check in by hand.
 
-## Features
+## Install
 
-- Auto-registers app metadata (name, icon, package name) on first init
-- Sends daily heartbeat via WorkManager — even when app is in background
-- No extra permissions required
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
 
-## Installation
-
-Add the dependency to your `build.gradle`:
-
-```gradle
+// app/build.gradle.kts
 dependencies {
-    implementation 'dev.findmetester:sdk:1.0.0'
+    implementation("com.github.talhahasim:findmetester-android:2.0.0")
 }
 ```
 
-## Usage
+## Use
 
-Initialize the SDK in your `Application.onCreate()`:
+Get your key on the [Add app](https://findmetester.com/apps/new) page and start the SDK once, when your app starts.
 
 ```kotlin
 class MyApp : Application() {
@@ -31,20 +33,20 @@ class MyApp : Application() {
 }
 ```
 
-That's it! The SDK will automatically:
-1. Register your app with FindMeTester
-2. Schedule a daily heartbeat to confirm the app is still installed
+Register the class with `android:name=".MyApp"` on `<application>` in your manifest.
 
-## Get Your SDK Key
+Run a debug build once. The app then shows up on FindMeTester with its name, package and icon.
 
-1. Go to [findmetester.com](https://findmetester.com)
-2. Add your app in the dashboard
-3. Copy the SDK key from the app settings
+## What it does
+
+- **Debug builds** report the app's name, package, version and icon each time they start.
+- **Release builds** send, schedule and show nothing until a tester opens the connect link on FindMeTester and agrees in the dialog.
+- After that the app checks in once a day while it is installed and online, and stops when the test ends.
+- It sends the SDK key, the package name, the tester's token and the app details above. No device identifiers and no usage data. Mention it in your Data safety form.
 
 ## Requirements
 
-- Android 5.0 (API 21) or higher
-- AndroidX WorkManager
+Android 5.0 (API 21) or higher.
 
 ## License
 
